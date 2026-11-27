@@ -1,0 +1,13 @@
+[
+  {
+    "order_id": "O0001",
+    "customer_id": "C001",
+    "date": "2026-11-27",
+    "restaurant": "Rabreez",
+    "containers": 2,
+    "returned": 0,
+    "deposit": 40,
+    "fee": 30,
+    "status": "open"
+  }
+]
