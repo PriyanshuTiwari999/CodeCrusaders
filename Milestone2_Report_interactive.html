@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LoopBite – Milestone 2 Report</title>
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#1f2933;--mute:#5f6c76;--line:#cfe3d1;--leaf:#2e7d32;--leaf2:#eaf4ea;--amber:#ef6c00;--amber2:#fff3e0;--sky:#1565c0;--sky2:#e3f0fc;--slate:#546e7a;--teal:#00897b;--head:#1a237e;--shadow:none;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#16251c;--ink:#e8f1ea;--mute:#9fb3a6;--line:#27382d;--leaf:#4cc38a;--leaf2:#1b3a2a;--amber:#f0a040;--amber2:#3a2a12;--sky:#7fb0ee;--sky2:#17294a;--slate:#8aa0ab;--shadow:none;--head:#aab4f5;--teal:#4db6ac;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#16251c;--ink:#e8f1ea;--mute:#9fb3a6;--line:#27382d;--leaf:#4cc38a;--leaf2:#1b3a2a;--amber:#f0a040;--amber2:#3a2a12;--sky:#7fb0ee;--sky2:#17294a;--slate:#8aa0ab;--shadow:none;--head:#aab4f5;--teal:#4db6ac;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,system-ui,-apple-system,Segoe UI,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.15;margin:0}
+h1,h2{color:var(--head)}h3{color:var(--leaf)}h2{font-size:1.75rem;margin-bottom:.4rem}
+p{margin:.4rem 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:44px 0 8px}
+.lead{color:var(--mute);max-width:62ch;margin-bottom:22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-top:10px solid var(--leaf);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;align-items:center;padding-top:8px;padding-bottom:8px}
+nav button{flex:none;border:0;background:none;color:var(--mute);font:500 14px Arial,sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav button:hover,nav button.on{background:var(--leaf2);color:var(--leaf)}
+nav .sp{flex:1}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.hero{padding:34px 0 10px}
+.hero h1{font-size:clamp(2.4rem,7vw,3.8rem)}
+.hero .sub{font-size:1.2rem;color:var(--mute);margin:10px 0 18px;max-width:40ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px}
+.note{background:var(--amber2);border-left:4px solid var(--amber);border-radius:8px;padding:10px 14px;font-size:14px;margin:18px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.stat{background:color-mix(in srgb,var(--c) 12%,var(--card));border-color:color-mix(in srgb,var(--c) 25%,var(--card))}.stat:nth-child(1){--c:var(--leaf)}.stat:nth-child(2){--c:var(--teal)}.stat:nth-child(3){--c:var(--amber)}.stat:nth-child(4){--c:var(--sky)}.stat:nth-child(5){--c:#8e24aa}.stat b{display:block;font:400 2rem/1.1 Arial,Helvetica,sans-serif;color:var(--c);padding:6px 0}.note.ok{background:var(--leaf2);border-left-color:var(--leaf)}
+.stat span{color:var(--mute);font-size:14px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--leaf2);color:var(--leaf);display:grid;place-items:center;font-weight:700;margin-bottom:8px}
+.card small{color:var(--mute);display:block}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 52px;position:relative;counter-increment:s}
+.steps div::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--leaf);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps small{display:block;color:var(--mute)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 16px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--leaf);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{padding:0 16px 14px;color:var(--mute);margin:0}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.rule b{font:700 1.5rem Arial,Helvetica,sans-serif;display:block}
+.tag{display:inline-block;background:var(--amber2);color:var(--amber);border-radius:6px;padding:0 8px;font-size:12px;font-weight:700;margin-top:4px}
+.calc{display:grid;gap:22px;grid-template-columns:1fr 1.2fr;align-items:center}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.seg button{border:0;background:none;color:var(--ink);padding:8px 18px;font:500 15px Arial,sans-serif;cursor:pointer}
+.seg button.on{background:var(--leaf);color:var(--bg)}
+.seg button.late.on{background:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--leaf)}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--line)}
+.bar i{display:block;transition:width .35s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend s{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;text-decoration:none}
+.big{font:700 2.4rem/1 Arial,Helvetica,sans-serif}
+.pos{color:var(--leaf)}.neg{color:var(--amber)}
+.cols{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.hb{margin:9px 0;font-size:14px}
+.hb div{display:flex;justify-content:space-between}
+.hb i{display:block;height:12px;border-radius:6px;margin-top:3px}
+.dem{display:flex;align-items:flex-end;gap:8px;height:200px;position:relative;border-bottom:1px solid var(--line);padding-top:10px}
+.dem .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;cursor:default}
+.dem .c i{display:block;width:100%;border-radius:8px 8px 0 0;background:var(--leaf);opacity:.75;transition:opacity .2s}
+.dem .c:hover i{opacity:1}
+.dem .avg{position:absolute;left:0;right:0;border-top:2px dashed var(--amber);pointer-events:none}
+.dem .avg span{position:absolute;right:0;top:-22px;font-size:12px;color:var(--amber);background:var(--bg);padding:0 4px}
+.days{display:flex;gap:8px;font-size:13px;color:var(--mute);text-align:center;margin-top:4px}.days span{flex:1}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 16px;border-radius:99px;font:500 14px Arial,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
+.panel{display:none}.panel.on{display:block}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+td,th{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--leaf);color:#fff}tr:nth-child(even) td{background:var(--leaf2)}
+.pass{color:var(--leaf);font-weight:700}
+.scroll{overflow-x:auto}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:0 0 10px}
+.copy{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer;font:500 14px Arial,sans-serif}
+ul.clean{padding-left:20px;margin:6px 0}ul.clean li{margin:5px 0}
+.road{display:flex;flex-wrap:wrap;gap:8px}
+.road span{background:var(--sky2);color:var(--sky);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:500}
+footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--mute);font-size:14px}
+.pie{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pie svg{width:170px;height:170px;flex:none}
+.pie .sl{cursor:pointer;transition:opacity .2s;outline:none}
+.pie.dim .sl{opacity:.3}.pie.dim .sl.a{opacity:1}
+.pie text{text-anchor:middle;fill:var(--ink)}
+.pv{font:700 19px Arial,Helvetica,sans-serif}.pl{font-size:8px;fill:var(--mute)!important}
+.lg{display:grid;gap:4px;font-size:14px}
+.lg button{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:5px 10px;border-radius:8px;cursor:pointer}
+.lg button.a{background:var(--leaf2)}
+.lg s{width:10px;height:10px;border-radius:3px;flex:none}
+#ln{margin:4px 0 6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.pie .sl{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav"></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>LoopBite</h1>
+<p class="sub">A returnable packaging exchange for food delivery, built as a Python command-line prototype.</p>
+<div class="chips"><span class="chip">Team Code Crusaders</span><span class="chip">Milestone 2</span><span class="chip">3 Oct – 2 Nov 2026</span><span class="chip">6 of 6 tests passing</span></div>
+<div class="note"><b>Prototype only.</b> Every number here is a design assumption or comes from simulated demo data. There are no real restaurants, containers, payments or customer trials yet.</div>
+</div></header>
+
+<main class="wrap">
+
+<section id="start">
+<h2>1. Project overview</h2>
+<p class="lead">What a run of the demo data produces. These figures are simulated, and the plastic estimate uses an unverified 25 g per container.</p>
+<div class="grid">
+<div class="card stat"><b>1,240</b><span>Containers issued</span></div>
+<div class="card stat"><b>842</b><span>On-time returns</span></div>
+<div class="card stat"><b>21.05 kg</b><span>Plastic avoided*</span></div>
+<div class="card stat"><b>6 / 6</b><span>Unit tests passed</span></div>
+<div class="card stat"><b>68%</b><span>On-time rate</span></div>
+</div>
+<h3 style="margin:26px 0 10px;font-size:1.2rem">Team roles</h3>
+<div class="scroll"><table><tr><th>Member</th><th>Student ID</th><th>Module / responsibility</th></tr>
+<tr><td>Shivalik Sharma</td><td>S26CSEU3533</td><td>main.py: CLI navigation, validation, coordination</td></tr>
+<tr><td>Priyanshu Tiwari</td><td>S26CSEU3508</td><td>rewards.py: rebate rules, quotas, rewards</td></tr>
+<tr><td>Prithvi Singh</td><td>S26CSEU3537</td><td>forecast.py: demand forecasting and analytics</td></tr>
+<tr><td>Vaibhav Raj Dwivedi</td><td>S26CSEU3501</td><td>impact.py: daily logging, plastic estimate</td></tr>
+<tr><td>Abhinav Bhandari</td><td>S26CSEU3528</td><td>Persistence support, testing assistance, documentation</td></tr></table></div>
+</section>
+
+<section id="idea">
+<h2>2. Problem, solution and objectives</h2>
+<p class="lead">Single-use packaging creates waste and cost for restaurants and cities. LoopBite lets customers choose a durable container, pay a refundable deposit, and earn rewards for returning it on time. Quotas keep the pool of containers manageable. The idea grew out of our SDG–Technology Mapping work on delivery platforms: SDG 12 (packaging waste), SDG 8 (small kitchens keep market access) and SDG 9 (software that can plug into courier routes).</p>
+<ul class="clean"><li>Maintain customer records and a reward wallet (credits and free-delivery tokens).</li><li>Create and track orders with optional returnable containers.</li><li>Validate quotas: max 4 per order, max 6 outstanding per customer.</li><li>Apply different outcomes to on-time and late returns.</li><li>Log daily issued and returned activity, and produce impact and demand summaries.</li><li>Demonstrate modular Python, JSON persistence and automated tests.</li></ul>
+</section>
+
+<section id="rewards">
+<h2>3. Order and return workflow</h2>
+<p class="lead">On-time returns refund the deposit, add Rs 10 credit per container, and earn one free-delivery token for every three on-time containers. Late returns are accepted, but the deposit is forfeited. Move the slider to see the difference.</p>
+<div class="steps">
+<div>Register<small>New customer, empty wallet</small></div>
+<div>Order<small>Add containers, Rs 20 deposit each</small></div>
+<div>Quota check<small>Max 4 per order, 6 outstanding</small></div>
+<div>Return<small>Within 7 days is on time</small></div>
+<div>Outcome<small>Refund and rewards, or forfeit</small></div>
+</div>
+<div style="height:16px"></div>
+<div class="card calc">
+<div>
+<div class="seg" role="group" aria-label="Return timing"><button id="bOn" class="on" aria-pressed="true">On time</button><button id="bLate" class="late" aria-pressed="false">Late</button></div>
+<label for="n"><b id="nl">3 containers</b> returned</label>
+<input type="range" id="n" min="1" max="6" value="3">
+<small style="color:var(--mute)">Rs 20 deposit, Rs 10 credit and Rs 30 delivery fee are the prototype’s assumed values.</small>
+</div>
+<div>
+<div class="big" id="net">+Rs 120</div>
+<div id="cap" style="color:var(--mute);margin:4px 0 12px"></div>
+<div class="bar" id="bar"></div>
+<div class="legend" id="leg"></div>
+</div>
+</div>
+</section>
+
+<section id="build">
+<h2>4. System architecture and business rules</h2>
+<p class="lead">Five focused modules plus the CLI keep rules, storage and analytics separate. All saving goes through <code>storage.py</code>, which writes to a temporary file and renames it, and keeps any malformed JSON as a <code>.corrupt</code> file. Tap a module for details.</p>
+<details open><summary>main.py <span style="color:var(--mute);font-weight:400">Shivalik Sharma</span></summary><p>Menu, input checks, order and return flows, reports and the demo data loader.</p></details>
+<details><summary>rewards.py <span style="color:var(--mute);font-weight:400">Priyanshu Tiwari</span></summary><p>The named constants, quota checks, return window, refunds, credits and tokens.</p></details>
+<details><summary>storage.py <span style="color:var(--mute);font-weight:400">Shared, Abhinav Bhandari</span></summary><p>JSON persistence, default records, corrupt-file preservation and atomic saves.</p></details>
+<details><summary>impact.py <span style="color:var(--mute);font-weight:400">Vaibhav Raj Dwivedi</span></summary><p>The daily issued and returned log, and the plastic-avoided estimate (25 g per on-time return).</p></details>
+<details><summary>forecast.py <span style="color:var(--mute);font-weight:400">Prithvi Singh</span></summary><p>The 7-day series, average, next-7-day estimate and recommended pool size.</p></details>
+<details><summary>test_loopbite.py <span style="color:var(--mute);font-weight:400">Whole team</span></summary><p>Six unit tests covering storage, quotas, returns, and the impact and forecast maths.</p></details>
+
+<h3 style="margin:30px 0 10px;font-size:1.2rem">Business rules and assumptions</h3>
+<div class="scroll"><table><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr>
+<tr><td>Container deposit</td><td>Rs 20 each</td><td>Refunded on on-time return only</td></tr>
+<tr><td>Delivery fee</td><td>Rs 30</td><td>Waived when a token is redeemed</td></tr>
+<tr><td>Max per order</td><td>4</td><td>Enforced in validate_quota()</td></tr>
+<tr><td>Max outstanding</td><td>6</td><td>Un-returned containers across open orders</td></tr>
+<tr><td>Return window</td><td>7 days</td><td>After this: deposit forfeited, no credits</td></tr>
+<tr><td>On-time reward</td><td>Rs 10 / container</td><td>Added to wallet immediately</td></tr>
+<tr><td>Token earning</td><td>1 per 3 on-time</td><td>Cumulative lifetime count</td></tr>
+<tr><td>Plastic estimate</td><td>25 g / on-time return</td><td>Assumption: needs measurement</td></tr>
+<tr><td>Wash turnaround / safety</td><td>2 days / 1.2×</td><td>Used in pool-size formula</td></tr></table></div>
+<div class="note"><b>Important:</b> the 25 g factor and all monetary values need validation before any environmental or commercial claim is published.</div>
+</section>
+
+<section id="data">
+<h2>5. Visual analytics</h2>
+<p class="lead">Illustrative charts from simulated demo data, not observed results.</p>
+<div class="cols">
+<div class="card">
+<h3 style="font-size:1.15rem;margin-bottom:6px">Where the 1,240 containers are</h3>
+<div class="pie" id="pie1"></div>
+<p style="color:var(--mute);font-size:14px">90% have come back, 68% on time.</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.15rem;margin-bottom:6px">Containers issued per day</h3>
+<div class="dem" id="dem"></div>
+<div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<p style="color:var(--mute);font-size:14px">Average 21.4 a day, peaking Friday to Saturday. The forecast expects about 150 containers next week and recommends a pool of about 232.</p>
+</div>
+</div>
+</section>
+
+<section id="econ">
+<h2>6. Reward economics</h2>
+<p class="lead">Hover or tap a slice to explore it, and drag the slider to see what a customer earns as on-time returns add up.</p>
+<div class="cols">
+<div class="card"><h3 style="font-size:1.15rem;margin-bottom:10px">Where reward value goes</h3><div class="pie" id="pie2"></div><p style="color:var(--mute);font-size:14px">An illustrative split, not a measurement.</p></div>
+<div class="card"><h3 style="font-size:1.15rem;margin-bottom:6px">What a customer earns as returns add up</h3>
+<svg id="ln" viewBox="0 0 360 210" style="width:100%;height:auto" role="img" aria-label="Line chart of credits and token value in rupees against cumulative on-time containers"></svg>
+<label for="m"><b id="ml"></b></label>
+<input type="range" id="m" min="0" max="18" value="9">
+<div class="legend"><span><s style="background:var(--sky)"></s>Credits, Rs 10 each</span><span><s style="background:var(--amber)"></s>Free-delivery tokens, Rs 30 each</span></div></div>
+</div>
+<details style="margin-top:14px"><summary>Evidence: where each chart comes from</summary><p>The return-outcome donut and the daily demand bars use simulated demo data (1,240 issued, 842 on time, 272 late, 126 still out, and 12 to 35 issued a day). The earnings line chart and the reward calculator are computed directly from the stated rules: Rs 20 deposit, Rs 10 credit per on-time container, one token per three on-time containers, and a Rs 30 delivery fee. The reward-mix donut is an illustrative split. None of these are results from a real pilot.</p></details>
+</section>
+
+<section id="try">
+<h2>7. CLI and testing</h2>
+<div class="tabs" role="tablist"><button class="on" data-p="p1">Run commands</button><button data-p="p2">Menu</button><button data-p="p3">Tests</button></div>
+<div class="panel on" id="p1">
+<pre id="cmd">python main.py
+python -m unittest test_loopbite.py -v</pre>
+<button class="copy" id="cp">Copy commands</button>
+<ul class="clean"><li>Needs Python 3.10 or newer.</li><li>Menu option 7 loads clearly labelled simulated demo data.</li><li>Set <code>LOOPBITE_TODAY=YYYY-MM-DD</code> to test the return window.</li></ul>
+</div>
+<div class="panel" id="p2"><div class="scroll"><table><tr><th>Option</th><th>What it does</th></tr>
+<tr><td>1 Register customer</td><td>New ID and empty wallet</td></tr>
+<tr><td>2 Place order</td><td>Restaurant, containers, deposit, fee or token</td></tr>
+<tr><td>3 Return containers</td><td>On-time or late check, refund or forfeit</td></tr>
+<tr><td>4 Customer wallet</td><td>Credits, tokens, on-time count</td></tr>
+<tr><td>5 Daily impact report</td><td>Issued, returned, plastic estimate</td></tr>
+<tr><td>6 Demand forecast</td><td>7-day series, average, pool size</td></tr>
+<tr><td>7 Load demo data</td><td>Simulated records</td></tr>
+<tr><td>0 Exit</td><td>Clean shutdown</td></tr></table></div></div>
+<div class="panel" id="p3"><div class="scroll"><table><tr><th>Test</th><th>What it checks</th><th>Result</th></tr>
+<tr><td>Storage and corrupt JSON</td><td>Reloads, and keeps malformed files</td><td class="pass">Pass</td></tr>
+<tr><td>Quota validation</td><td>Rejects over-limit, accepts valid</td><td class="pass">Pass</td></tr>
+<tr><td>On-time return</td><td>Refund, credits, token threshold</td><td class="pass">Pass</td></tr>
+<tr><td>Late return</td><td>Forfeit, no credits</td><td class="pass">Pass</td></tr>
+<tr><td>Over-return</td><td>Rejects more than outstanding</td><td class="pass">Pass</td></tr>
+<tr><td>Impact and forecast</td><td>Estimate and pool size as expected</td><td class="pass">Pass</td></tr></table></div></div>
+</section>
+
+<section id="next">
+<h2>8. Risks and roadmap</h2>
+<div class="cols">
+<div class="card"><h3 style="font-size:1.15rem">Known limits</h3><ul class="clean">
+<li>Local JSON does not suit many users at once.</li><li>No sign-in or roles.</li><li>Deposits are app values, with no payment gateway.</li><li>Containers are not scanned (no QR or RFID).</li><li>The 25 g estimate leaves out washing energy, transport and breakage.</li><li>The forecast is a simple moving average, and drop-off in adoption is not modelled.</li></ul></div>
+<div class="card"><h3 style="font-size:1.15rem;margin-bottom:10px">Future work</h3><div class="road"><span>Web app with customer and staff roles</span><span>QR container scanning</span><span>Database-backed API</span><span>Secure payments and refunds</span><span>Wash tracking and partner dashboards</span><span>Measured pilot with a food outlet</span></div></div>
+</div>
+<div class="note ok" style="margin-top:14px"><b>Conclusion:</b> LoopBite shows the core logic of a returnable-packaging reward system in a clean, tested, modular CLI. Real-world impact claims will need a measured pilot with validated data.</div>
+</section>
+<section id="thanks" style="text-align:center;padding:56px 0 24px"><div style="border-top:10px solid var(--leaf);padding-top:36px"><h2 style="font-size:2.6rem">Thank you</h2><p class="lead" style="margin:8px auto 18px">LoopBite · Team Code Crusaders · Milestone 2</p><div class="chips" style="justify-content:center"><span class="chip">Shivalik Sharma</span><span class="chip">Priyanshu Tiwari</span><span class="chip">Prithvi Singh</span><span class="chip">Vaibhav Raj Dwivedi</span><span class="chip">Abhinav Bhandari</span></div><p style="color:var(--mute);margin-top:18px">Questions and feedback are welcome.</p></div></section></main>
+
+<footer><div class="wrap">LoopBite · Team Code Crusaders · Milestone 2</div></footer>
+
+<script>
+(function(){
+var secs=[["start","Snapshot"],["idea","Idea"],["rewards","Rewards"],["build","Build"],["data","Analytics"],["econ","Earnings"],["try","Run it"],["next","Next"]];
+var nav=document.getElementById("nav");
+secs.forEach(function(s){var b=document.createElement("button");b.textContent=s[1];b.dataset.s=s[0];b.onclick=function(){document.getElementById(s[0]).scrollIntoView()};nav.appendChild(b)});
+var sp=document.createElement("span");sp.className="sp";nav.appendChild(sp);
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){nav.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.s===e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});secs.forEach(function(s){io.observe(document.getElementById(s[0]))})}
+
+var late=false,n=document.getElementById("n");
+function calc(){
+var v=+n.value,tok=Math.floor(v/3);
+document.getElementById("nl").textContent=v+(v===1?" container":" containers");
+var bar=document.getElementById("bar"),leg=document.getElementById("leg"),net=document.getElementById("net"),cap=document.getElementById("cap");
+if(late){
+net.textContent="–Rs "+(20*v);net.className="big neg";
+cap.textContent="Deposit forfeited, no credits and no tokens. The containers still return to the pool.";
+bar.innerHTML='<i style="width:100%;background:var(--amber)"></i>';
+leg.innerHTML='<span><s style="background:var(--amber)"></s>Deposit lost Rs '+(20*v)+'</span>';
+}else{
+var r=20*v,c=10*v,t=30*tok,tot=r+c+t;
+net.textContent="+Rs "+tot;net.className="big pos";
+cap.textContent="Deposit back, credits added, and "+tok+(tok===1?" free-delivery token":" free-delivery tokens")+" earned (each worth the Rs 30 fee).";
+bar.innerHTML='<i style="width:'+r/tot*100+'%;background:var(--leaf)"></i><i style="width:'+c/tot*100+'%;background:var(--sky)"></i><i style="width:'+t/tot*100+'%;background:var(--amber)"></i>';
+leg.innerHTML='<span><s style="background:var(--leaf)"></s>Deposit back Rs '+r+'</span><span><s style="background:var(--sky)"></s>Credits Rs '+c+'</span><span><s style="background:var(--amber)"></s>Tokens Rs '+t+'</span>';
+}}
+n.oninput=calc;
+function setT(l){late=l;var a=document.getElementById("bOn"),b=document.getElementById("bLate");a.classList.toggle("on",!l);b.classList.toggle("on",l);a.setAttribute("aria-pressed",!l);b.setAttribute("aria-pressed",l);calc()}
+document.getElementById("bOn").onclick=function(){setT(false)};
+document.getElementById("bLate").onclick=function(){setT(true)};
+calc();
+
+var d=[12,18,15,22,28,35,20],dem=document.getElementById("dem"),h="";
+d.forEach(function(x){h+='<div class="c" title="'+x+' containers"><span>'+x+'</span><i style="height:'+(x/40*100*0.85)+'%"></i></div>'});
+h+='<div class="avg" style="bottom:'+(21.4/40*85)+'%"><span>avg 21.4</span></div>';
+dem.innerHTML=h;
+
+function donut(id,data,dv,dl){
+var el=document.getElementById(id),tot=0,C=2*Math.PI*44,off=0,s="",g="";
+data.forEach(function(x){tot+=x.v});
+data.forEach(function(x,i){var l=x.v/tot*C;
+s+='<circle class="sl" data-i="'+i+'" tabindex="0" r="44" cx="60" cy="60" fill="none" stroke-width="22" style="stroke:'+x.c+'" stroke-dasharray="'+(l-1.5)+' '+(C-l+1.5)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 60 60)"><title>'+x.n+': '+x.v+x.u+'</title></circle>';
+off+=l;
+g+='<button data-i="'+i+'"><s style="background:'+x.c+'"></s>'+x.n+' <b>'+x.v+x.u+'</b></button>'});
+el.innerHTML='<svg viewBox="0 0 120 120" role="img" aria-label="Donut chart"><g>'+s+'</g><text class="pv" x="60" y="62">'+dv+'</text><text class="pl" x="60" y="76">'+dl+'</text></svg><div class="lg">'+g+'</div>';
+var pv=el.querySelector(".pv"),pl=el.querySelector(".pl"),sl=el.querySelectorAll(".sl"),bt=el.querySelectorAll(".lg button");
+function set(i){var x=data[i];pv.textContent=Math.round(x.v/tot*100)+"%";pl.textContent=x.s;el.classList.add("dim");
+[].forEach.call(sl,function(e,j){e.classList.toggle("a",j===i)});[].forEach.call(bt,function(e,j){e.classList.toggle("a",j===i)})}
+function reset(){pv.textContent=dv;pl.textContent=dl;el.classList.remove("dim");[].forEach.call(bt,function(e){e.classList.remove("a")})}
+[sl,bt].forEach(function(list){[].forEach.call(list,function(e){var i=+e.dataset.i;e.onmouseenter=e.onfocus=e.onclick=function(){set(i)}})});
+el.onmouseleave=reset}
+donut("pie1",[{n:"Returned on time",s:"on time",v:842,u:"",c:"var(--leaf)"},{n:"Returned late",s:"late",v:272,u:"",c:"var(--amber)"},{n:"Still out",s:"still out",v:126,u:"",c:"var(--slate)"}],"90%","returned");
+donut("pie2",[{n:"Deposit refunds",s:"refunds",v:44,u:"%",c:"var(--leaf)"},{n:"Loyalty credits",s:"credits",v:30,u:"%",c:"var(--sky)"},{n:"Token value",s:"tokens",v:15,u:"%",c:"var(--amber)"},{n:"Forfeited deposits",s:"forfeited",v:10,u:"%",c:"var(--slate)"}],"Mix","illustrative");
+
+var W=360,H=210,L=36,B=38,T=16,R=10;
+function X(n){return L+n/18*(W-L-R)}function Y(v){return H-B-v/180*(H-B-T)}
+var ln=document.getElementById("ln"),q="",k;
+[0,60,120,180].forEach(function(v){q+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="10" style="fill:var(--mute)">'+v+'</text>'});
+for(k=0;k<=18;k+=3)q+='<text x="'+X(k)+'" y="'+(H-22)+'" text-anchor="middle" font-size="10" style="fill:var(--mute)">'+k+'</text>';
+q+='<text x="2" y="10" font-size="10" style="fill:var(--mute)">Rs</text><text x="'+((L+W-R)/2)+'" y="'+(H-5)+'" text-anchor="middle" font-size="10" style="fill:var(--mute)">Cumulative on-time containers</text>';
+var st="M"+X(0)+" "+Y(0);for(k=3;k<=18;k+=3)st+=" L"+X(k)+" "+Y(30*(k/3-1))+" L"+X(k)+" "+Y(30*k/3);
+q+='<path d="M'+X(0)+' '+Y(0)+' L'+X(18)+' '+Y(180)+'" fill="none" stroke-width="2.5" style="stroke:var(--sky)"/><path d="'+st+'" fill="none" stroke-width="2.5" style="stroke:var(--amber)"/><line id="mk" y1="'+Y(180)+'" y2="'+Y(0)+'" stroke-dasharray="4 3" style="stroke:var(--mute)"/><circle id="mc" r="4.5" style="fill:var(--sky)"/><circle id="mt" r="4.5" style="fill:var(--amber)"/>';
+ln.innerHTML=q;
+var m=document.getElementById("m");
+function upd(){var c=+m.value,tk=Math.floor(c/3),mk=document.getElementById("mk"),mc=document.getElementById("mc"),mt=document.getElementById("mt");
+mk.setAttribute("x1",X(c));mk.setAttribute("x2",X(c));mc.setAttribute("cx",X(c));mc.setAttribute("cy",Y(10*c));mt.setAttribute("cx",X(c));mt.setAttribute("cy",Y(30*tk));
+document.getElementById("ml").textContent=c+" on-time containers: Rs "+(10*c)+" credits and "+tk+(tk===1?" token":" tokens")+" (Rs "+(30*tk)+" in delivery fees)"}
+m.oninput=upd;upd();
+
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
+document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+b.classList.add("on");document.getElementById(b.dataset.p).classList.add("on")}});
+
+document.getElementById("cp").onclick=function(){var b=this;
+try{navigator.clipboard.writeText(document.getElementById("cmd").textContent).then(function(){b.textContent="Copied"},function(){b.textContent="Select and copy the text above"})}catch(e){b.textContent="Select and copy the text above"}
+setTimeout(function(){b.textContent="Copy commands"},2000)};
+})();
+</script>
+</body>
+</html>

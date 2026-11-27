@@ -1,0 +1,11 @@
+test_late_return_forfeits (test_loopbite.Tests.test_late_return_forfeits) ... ok
+test_logger_and_forecast (test_loopbite.Tests.test_logger_and_forecast) ... ok
+test_on_time_return_rewards_and_token (test_loopbite.Tests.test_on_time_return_rewards_and_token) ... ok
+test_over_return_rejected (test_loopbite.Tests.test_over_return_rejected) ... ok
+test_quota (test_loopbite.Tests.test_quota) ... ok
+test_storage_roundtrip_and_corrupt (test_loopbite.Tests.test_storage_roundtrip_and_corrupt) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
