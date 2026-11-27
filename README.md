@@ -1,67 +1,90 @@
-# LoopBite: Returnable Food-Delivery Packaging Exchange
+# Campus Lost & Found Management System
 
-**Team Code Crusaders** · BU100 · Bennett University
+A menu-driven Python terminal project for reporting campus lost and found items. It is written for a beginner course using functions, variables, input/output, `if` statements, loops, lists, dictionaries, strings, and the built-in `csv` module. It uses no classes, database, web framework, or third-party library.
 
-LoopBite is a modular Python command-line prototype of a reusable food-delivery container exchange. Customers opt into durable containers, pay a refundable deposit, return them within a window, and earn a refund plus loyalty rewards for on-time returns.
+## Run the program
 
-> **Prototype only.** All numbers (deposit, rewards, 25 g plastic per container, demand figures) are design assumptions or simulated demo data. There are no real restaurants, containers, payments or customer trials.
+1. Install Python 3 if it is not already installed.
+2. Open a terminal in the folder containing `campus_lost_found.py`.
+3. Run:
 
-## Team
+   ```text
+   python campus_lost_found.py
+   ```
 
-| Member | Student ID | Module / responsibility |
-|---|---|---|
-| Shivalik Sharma | S26CSEU3533 | `main.py`: CLI navigation, validation, coordination |
-| Priyanshu Tiwari | S26CSEU3508 | `rewards.py`: rebate rules, quotas, rewards |
-| Prithvi Singh | S26CSEU3537 | `forecast.py`: demand forecasting and analytics |
-| Vaibhav Raj Dwivedi | S26CSEU3501 | `impact.py`: daily logging, plastic-avoided estimate |
-| Abhinav Bhandari | S26CSEU3528 | `storage.py` persistence support, testing assistance, documentation |
+   On some Windows setups, use `py campus_lost_found.py` instead.
 
-## Project stages and where to find them
+The program creates three local data files the first time it runs:
 
-| Stage | Where |
-|---|---|
-| Planning and problem identification | `docs/Milestone1_SDG_Technology_Mapping_Canvas.pdf` |
-| Design (architecture, workflow, business rules) | `docs/Milestone2_Report.pdf`, sections 3 to 5 |
-| Development | `main.py`, `rewards.py`, `storage.py`, `impact.py`, `forecast.py` |
-| Implementation and demonstration | Run the CLI (below); menu option 7 loads simulated demo data |
-| Testing | `test_loopbite.py` and `docs/test_results.txt` (6 of 6 tests pass) |
-| Results | `docs/Milestone2_Report.pdf`, sections 6 and 7 (simulated data) |
-| Conclusion, limits and future work | `docs/Milestone2_Report.pdf`, section 8 |
+- `users.csv` stores usernames, names, and passwords.
+- `reports.csv` stores item reports and their claim status.
+- `id_counters.csv` stores the next lost and found ID numbers so IDs do not repeat after a report is deleted.
 
-An interactive version of the report is in `docs/Milestone2_Report_interactive.html` (open it in a browser).
+Keep these files beside the program. They contain the saved project data. To reset a demo, close the program and clear the rows from these CSV files while keeping their header rows. If you already have old report data, back it up before changing the CSV files manually.
 
-## How it works
+## Features
 
-- **Deposit:** Rs 20 per container, refunded on an on-time return only.
-- **Quotas:** max 4 containers per order and 6 outstanding per customer.
-- **Return window:** 7 days. On time gives a full refund, Rs 10 credit per container, and one free-delivery token per 3 on-time containers (lifetime count). Late returns are accepted but the deposit is forfeited and no rewards are issued.
-- **Delivery fee:** Rs 30, waived when a token is redeemed.
-- **Impact estimate:** 25 g of plastic avoided per on-time return (unverified assumption).
+- Register and log in; usernames are checked without regard to capitalization.
+- Add lost and found reports with an item, category, location, date, and details.
+- Validate that dates are real dates in `YYYY-MM-DD` format, including leap years.
+- Generate IDs such as `L001` for lost reports and `F001` for found reports. Counters keep increasing after deletion.
+- Search open reports by item/category/location text, exact date, or both.
+- Compare open lost and found reports and rank possible matches.
+- Edit or delete your own open reports. Deleting requires typing `yes`; claim-requested or returned reports cannot be edited/deleted.
+- Request a claim for a found item; the reporter can mark it returned after checking with the claimant.
+- Show total/lost/found/returned counts, plus counts grouped by category and campus location.
 
-## Run it
+## Matching score
 
-Requires Python 3.10 or newer. No extra packages.
+| Field | Points |
+|---|---:|
+| Exact item name | 40 |
+| Partial item-name containment | 20 |
+| Same category | 20 |
+| Same location | 25 |
+| Dates within 3 calendar days | 15 |
 
-```bash
-python main.py                      # launch the menu
-python -m unittest test_loopbite.py -v   # run the 6 unit tests
-```
+The maximum is 100 points. For example, an exact item, same category, same location, and dates two days apart gives 100. The score suggests a possible match; it does not verify ownership. The people involved still need to check the item details.
 
-- Menu option 7 loads clearly labelled **simulated** demo data.
-- Set `LOOPBITE_TODAY=YYYY-MM-DD` to test the return window.
-- Set `LOOPBITE_DATA=/some/folder` to change where JSON data is stored (default: a `data/` folder next to the code).
+## How the code is organized
 
-## Modules
+The program is kept in one file so it is easy to run for a classroom demo. Its functions are grouped by responsibility:
 
-| File | Responsibility |
-|---|---|
-| `main.py` | Menu, input validation, order and return flows, reports, demo data |
-| `rewards.py` | Constants, quotas, return window, refunds, credits, tokens |
-| `storage.py` | Atomic JSON persistence, defaults, corrupt-file preservation |
-| `impact.py` | Daily issued/returned log, plastic-avoided estimate |
-| `forecast.py` | 7-day series, average, next-7-day estimate, pool size |
-| `test_loopbite.py` | Six unit tests |
+- **Files and dates:** `make_files()`, `read_rows()`, `write_rows()`, `valid_date()`, `date_number()`, `next_report_id()`
+- **Accounts and reports:** `register()`, `login()`, `add_report()`, `edit_report()`, `delete_report()`
+- **Search and matching:** `search_reports()`, `score_match()`, `show_matches()`
+- **Claim workflow and output:** `claim_report()`, `resolve_claim()`, `show_reports()`, `show_statistics()`
+- **Menus:** `user_menu()` and `main()`
 
-## Known limits and future work
+CSV rows are loaded into a list of dictionaries. A dictionary represents one row, so the program can access a field with a clear key such as `report["item"]`. When a record changes, the program writes the rows back to the CSV file.
 
-Local JSON suits one user only; there is no authentication, payment gateway or QR/RFID container tracking; the 25 g estimate leaves out washing, transport and breakage; the forecast is a simple moving average. Next steps: web app with roles, QR scanning, database-backed API, secure payments, wash tracking, and a measured pilot with a food outlet.
+## Suggested demo
+
+1. Register two accounts and log in as the first one.
+2. Add a found report for a blue water bottle at the library, dated `2026-11-26`.
+3. Log in as the second user and add a matching lost report dated `2026-11-28`; show the possible match and score.
+4. Search by part of the item name and by the exact date.
+5. Edit an open report, then show the changed value.
+6. Add another open report and delete it, confirming with `yes`.
+7. Request a claim for the found report; log back in as its reporter and mark it returned.
+8. Show totals and the grouped category/location statistics.
+9. Exit and reopen the program to show the CSV data persisted.
+
+## Test checklist
+
+- [ ] First run creates the three CSV files and displays the first menu.
+- [ ] Duplicate usernames are rejected, including different capitalization.
+- [ ] Invalid report type, blank required values, `2026-02-30`, and malformed dates are rejected.
+- [ ] A leap date such as `2024-02-29` is accepted.
+- [ ] New lost and found reports receive IDs like `L001` and `F001`.
+- [ ] A same-field lost/found pair with dates within three days scores 100; dates four days apart do not receive date points.
+- [ ] Search works by keyword only, date only, and keyword plus date.
+- [ ] A user can edit and delete their own open report, but cannot edit/delete another user's report or a non-open report.
+- [ ] Deleted IDs are not reused on the next report of the same type.
+- [ ] A claimant can request an open found report and its reporter can mark it returned.
+- [ ] Statistics counts and category/location groupings match the saved records.
+- [ ] Reports remain after exiting and restarting the app.
+
+## Project limits
+
+This is a local classroom project, not a secure service. Passwords are stored as plain text in `users.csv`; use demonstration-only passwords and do not put real credentials in that file. The app is designed for one person using the CSV files at a time. It does not send notifications, verify identity, or prevent two separate program copies from editing the files at once.
